@@ -1322,10 +1322,13 @@ async function makeVideo() {
 
     const stream = recCanvas.captureStream(spec.fps);
     const actx = new AudioContext();
+    try { await actx.resume(); } catch (error) { /* ignore */ }
+    const audioReady = actx.state === 'running';
     const dest = actx.createMediaStreamDestination();
 
     let soundtrack = null;
     try {
+        if (!audioReady) throw new Error('audio suspended');
         if (voiceBuffer) {
             const src = actx.createBufferSource();
             src.buffer = voiceBuffer;
@@ -1384,6 +1387,14 @@ async function makeVideo() {
     const type = recorder.mimeType || mime || 'video/webm';
     const blob = new Blob(chunks, { type });
     const ext = type.includes('mp4') ? 'mp4' : 'webm';
+    if (blob.size < 2000) {
+        $('progressWrap').hidden = true;
+        $('recordNote').textContent = 'التسجيل فشل ومطلعش ملف. جرّب تاني، ولو كرر، اقفل الصفحة وافتحها من جديد.';
+        $('recordBtn').disabled = false;
+        recording = false;
+        try { await actx.close(); } catch (error) { /* ignore */ }
+        return;
+    }
     const url = URL.createObjectURL(blob);
     const link = $('downloadLink');
     link.href = url;
