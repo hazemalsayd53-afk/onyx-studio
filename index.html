@@ -1102,6 +1102,7 @@ function wordTimings(scene) {
 
 function drawSceneText(ctx, scene, t, spec) {
     const { layout } = scene;
+    if (spec.sceneType === 'quote') drawQuoteMarks(ctx, scene, t, spec);
     const { stagger } = wordTimings(scene);
     const blockHeight = layout.lines.length * layout.lineHeight;
     const top = positionY(spec, layout) - blockHeight / 2 + (scene.shift || 0);
@@ -1155,6 +1156,24 @@ function drawSceneText(ctx, scene, t, spec) {
             index += 1;
         }
     });
+}
+
+function drawQuoteMarks(ctx, scene, t, spec) {
+    const p = clamp01((t - scene.t0) / 0.6);
+    const e = easeOutCubic(p);
+    const light = spec.style === 'whiteboard' || spec.style === 'corporate' || spec.style === 'paper';
+    const block = scene.layout.lines.length * scene.layout.lineHeight;
+    const centerY = positionY(spec, scene.layout) + (scene.shift || 0);
+    const size = Math.round(scene.layout.fontSize * 1.5);
+    ctx.save();
+    ctx.globalAlpha = 0.5 * e;
+    ctx.fillStyle = light ? 'rgba(200,150,60,0.9)' : 'rgba(232,196,121,0.85)';
+    ctx.font = `900 ${size}px ${FONT_STACK}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('”', W * 0.86, centerY - block / 2 - size * 0.35);
+    ctx.fillText('“', W * 0.14, centerY + block / 2 + size * 0.35);
+    ctx.restore();
 }
 
 function drawInterlude(ctx, scene, t, spec) {
@@ -1237,14 +1256,18 @@ function drawImageLayer(ctx, scene, t, project) {
     const fade = Math.min(1, p * 4, (1 - p) * 4 + 0.35);
 
     if (spec.imagePos === 'back') {
-        const scale = 1.06 + 0.06 * p;
-        const w = W * scale;
-        const h = (img.height / img.width) * w;
+        const cover = Math.max(W / img.width, H / img.height) * (1.04 + 0.05 * p);
+        const w = img.width * cover;
+        const h = img.height * cover;
         ctx.save();
-        ctx.globalAlpha = 0.85 * fade;
+        ctx.globalAlpha = 0.92 * fade;
         ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-        ctx.globalAlpha = 0.55;
-        ctx.fillStyle = '#07060a';
+        ctx.globalAlpha = 0.7;
+        const scrim = ctx.createLinearGradient(0, 0, 0, H);
+        scrim.addColorStop(0, 'rgba(7,6,10,0.95)');
+        scrim.addColorStop(0.45, 'rgba(7,6,10,0.82)');
+        scrim.addColorStop(1, 'rgba(7,6,10,0.96)');
+        ctx.fillStyle = scrim;
         ctx.fillRect(0, 0, W, H);
         ctx.restore();
         return;
@@ -1505,21 +1528,22 @@ function drawStyleDecor(ctx, scene, t, project) {
 function renderScene(ctx, scene, t, project) {
     const spec = project.spec;
     const hasImg = project.assets && project.assets.image && project.assets.image.width;
-    scene.shift = hasImg && spec.imagePos === 'top' ? H * 0.14 : hasImg && spec.imagePos === 'bottom' ? -H * 0.14 : 0;
+    const imgPos = spec.sceneType === 'image' && hasImg ? 'back' : spec.imagePos;
+    scene.shift = hasImg && imgPos === 'top' ? H * 0.14 : hasImg && imgPos === 'bottom' ? -H * 0.14 : 0;
     const localP = clamp01((t - scene.t0) / scene.length);
     BG_FUNCS[scene.bg](ctx, t, localP, mulberry32(scene.seed)());
     const cam = cameraFor(scene, t);
     ctx.save();
     applyCamera(ctx, cam);
-    if (project.assets && project.assets.image && spec.imagePos === 'back') {
-        drawImageLayer(ctx, scene, t, project);
+    if (hasImg && imgPos === 'back') {
+        drawImageLayer(ctx, scene, t, { ...project, spec: { ...spec, imagePos: 'back' } });
     }
     drawParticles(ctx, t, scene);
     drawStyleDecor(ctx, scene, t, project);
     if (scene.isInterlude) drawInterlude(ctx, scene, t, spec);
     else {
-        if (project.assets && project.assets.image && spec.imagePos !== 'back') {
-            drawImageLayer(ctx, scene, t, project);
+        if (hasImg && imgPos !== 'back') {
+            drawImageLayer(ctx, scene, t, { ...project, spec: { ...spec, imagePos: imgPos } });
         }
         drawSceneText(ctx, scene, t, spec);
     }
