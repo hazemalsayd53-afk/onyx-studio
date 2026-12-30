@@ -1150,7 +1150,8 @@ function createSoundtrack(ctx, destination, project, options) {
     };
 }
 
-/* أدوات مجانية — متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحات كل أداة نفسها. */
+/* أدوات مجانية — كل أداة هنا مجانية فعلاً ولسه شغالة، متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحة الأداة نفسها.
+   مفيش كورسات ولا روابط تعليمية: أدوات بس. */
 
 const TOOL_GROUPS = [
     {
@@ -1172,8 +1173,20 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'Bing Image Creator', desc: 'صور من مايكروسوفت بجودة عالية.', free: '١٥ صورة سريعة كل يوم + الباقي أبطأ', account: 'مطلوب', url: 'https://www.bing.com/create' },
             { name: 'Leonardo AI', desc: 'صور بستايلات كتير وتحكم في التفاصيل.', free: '١٥٠ توكن سريع كل يوم', account: 'مطلوب', url: 'https://leonardo.ai/' },
-            { name: 'Adobe Firefly', desc: 'صور من أدوبي ومؤثرات صوت.', free: 'توليد مجاني كل يوم', account: 'مطلوب', url: 'https://firefly.adobe.com/' },
-            { name: 'Krea AI', desc: 'صور وفيديو في نفس المكان، تحكم غريب وحلو.', free: '١٠٠ وحدة كل يوم', account: 'مطلوب', url: 'https://www.krea.ai/' },
+            { name: 'Adobe Firefly', desc: 'صور وصوت من أدوبي.', free: 'توليد مجاني كل يوم', account: 'مطلوب', url: 'https://firefly.adobe.com/' },
+            { name: 'Krea AI', desc: 'صور وفيديو في نفس المكان، تحكم حلو.', free: '١٠٠ وحدة كل يوم', account: 'مطلوب', url: 'https://www.krea.ai/' },
+        ],
+    },
+    {
+        id: 'stock',
+        name: 'صور وفيديوهات مجانية جاهزة',
+        note: 'مكتبات جاهزة تستخدمها من غير حقوق.',
+        tools: [
+            { name: 'Pexels', desc: 'فيديو وصور مجانية بلا حقوق.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://www.pexels.com/' },
+            { name: 'Pixabay', desc: 'صور وفيديو وموسيقى مجانية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://pixabay.com/' },
+            { name: 'Mixkit', desc: 'مشاهد فيديو وموسيقى وقوالب جاهزة.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://mixkit.co/' },
+            { name: 'Coverr', desc: 'فيديوهات خلفية بجودة عالية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://coverr.co/' },
+            { name: 'Unsplash', desc: 'صور فوتوغرافية بجودة عالية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://unsplash.com/' },
         ],
     },
     {
@@ -1184,6 +1197,7 @@ const TOOL_GROUPS = [
             { name: 'CapCut', desc: 'محرر فيديو سهل على التليفون والكمبيوتر.', free: 'مجاني (بعض المؤثرات مدفوعة)', account: 'مطلوب', url: 'https://www.capcut.com/' },
             { name: 'Canva', desc: 'قوالب وموشن جرافيك وثمبنيل جاهز.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
             { name: 'DaVinci Resolve', desc: 'مونتاج وتصحيح ألوان احترافي على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.blackmagicdesign.com/products/davinciresolve' },
+            { name: 'Ezgif', desc: 'قص وتحويل صيغ وتصغير للفيديو والصور.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://ezgif.com/' },
         ],
     },
     {
@@ -1194,6 +1208,16 @@ const TOOL_GROUPS = [
             { name: 'Photopea', desc: 'فوتوشوب في المتصفح، بيفتح ملفات PSD.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.photopea.com/' },
             { name: 'Pixlr', desc: 'محرر صور سريع في المتصفح.', free: 'خطة مجانية بحدود يومية', account: 'اختياري', url: 'https://pixlr.com/' },
             { name: 'Cleanup.pictures', desc: 'بيشيل أي حاجة من الصورة بضغطة.', free: 'مجاني', account: 'مش مطلوب', url: 'https://cleanup.pictures/' },
+        ],
+    },
+    {
+        id: 'removebg',
+        name: 'إزالة الخلفية',
+        note: 'تفصل الشخص أو المنتج عن الخلفية.',
+        tools: [
+            { name: 'Adobe Express', desc: 'يشيل الخلفية بضغطة من أدوبي.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.adobe.com/express/feature/image/remove-background' },
+            { name: 'Photoroom', desc: 'قص خلفية وخلفيات جاهزة للمنتجات.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.photoroom.com/' },
+            { name: 'Pixelcut', desc: 'قص خلفية وتنضيف صور على التليفون.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.pixelcut.ai/' },
         ],
     },
     {
@@ -1208,14 +1232,22 @@ const TOOL_GROUPS = [
     },
     {
         id: 'audio',
-        name: 'صوت وموسيقى',
-        note: 'موسيقى ومؤثرات وكلام صوتي.',
+        name: 'موسيقى ومؤثرات',
+        note: 'موسيقى خلفية ومؤثرات صوتية.',
         tools: [
             { name: 'Suno', desc: 'أغاني وموسيقى من وصف بالكلام.', free: '٥٠ كريدت كل يوم (حوالي ١٠ أغاني)', account: 'مطلوب', url: 'https://suno.com/' },
-            { name: 'ElevenLabs', desc: 'كلام صوتي طبيعي بأصوات كتير.', free: '١٠٠٠٠ كريدت كل شهر (حوالي ١٠ دقايق)', account: 'مطلوب', url: 'https://elevenlabs.io/' },
             { name: 'Stable Audio', desc: 'موسيقى ومؤثرات صوتية.', free: '٥٠ كريدت كل شهر', account: 'مطلوب', url: 'https://stableaudio.com/' },
-            { name: 'TTSMaker', desc: 'كلام صوتي مجاني من غير حساب.', free: '٢٠٠٠٠ حرف كل أسبوع', account: 'مش مطلوب', url: 'https://ttsmaker.com/' },
             { name: 'Pixabay Music', desc: 'موسيقى ومؤثرات مجانية بلا حقوق.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://pixabay.com/music/' },
+        ],
+    },
+    {
+        id: 'tts',
+        name: 'تحويل النص لصوت',
+        note: 'كلام صوتي طبيعي من نص مكتوب.',
+        tools: [
+            { name: 'ElevenLabs', desc: 'أحسن كلام صوتي طبيعي بأصوات كتير.', free: '١٠٠٠٠ كريدت كل شهر (حوالي ١٠ دقايق)', account: 'مطلوب', url: 'https://elevenlabs.io/' },
+            { name: 'TTSMaker', desc: 'كلام صوتي مجاني من غير حساب.', free: '٢٠٠٠٠ حرف كل أسبوع', account: 'مش مطلوب', url: 'https://ttsmaker.com/' },
+            { name: 'Murf', desc: 'أصوات للتعليق الصوتي والفيديوهات.', free: 'خطة مجانية محدودة', account: 'مطلوب', url: 'https://murf.ai/' },
         ],
     },
     {
@@ -1227,16 +1259,6 @@ const TOOL_GROUPS = [
             { name: 'Claude', desc: 'كتابة طويلة ومنظمة، كويس في السكربت.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://claude.ai/' },
             { name: 'Gemini', desc: 'من جوجل، بيفهم الصور والفيديو.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://gemini.google.com/' },
             { name: 'DeepSeek', desc: 'سريع ومجاني في الكتابة والتحليل.', free: 'مجاني', account: 'مطلوب', url: 'https://chat.deepseek.com/' },
-        ],
-    },
-    {
-        id: 'extras',
-        name: 'حاجات بتخلي الشغل أحسن',
-        note: 'مكتبة صور وفيديو وخطوط وأدوات صغيرة.',
-        tools: [
-            { name: 'Pexels', desc: 'فيديو وصور مجانية بلا حقوق.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://www.pexels.com/' },
-            { name: 'Google Fonts', desc: 'خطوط عربية وإنجليزية مجانية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://fonts.google.com/' },
-            { name: 'Ezgif', desc: 'تحويل صيغ وقص وتصغير للفيديو والصور.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://ezgif.com/' },
         ],
     },
     {
@@ -1263,14 +1285,34 @@ const TOOL_GROUPS = [
     },
     {
         id: 'thumb',
-        name: 'الغلاف وتحسين الصور',
-        note: 'ثمبنيل يشد، وصور أنضف وأكبر.',
+        name: 'الغلاف',
+        note: 'ثمبنيل يشد العين.',
         tools: [
             { name: 'Canva — الثمبنيل', desc: 'قوالب أغلفة جاهزة لكل منصة.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
-            { name: 'Upscayl', desc: 'يكبّر الصور من غير ما تخسر الجودة.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://upscayl.org/' },
-            { name: 'BigJPG', desc: 'تكبير الصور أونلاين من غير برامج.', free: '٢٠ صورة كل شهر (تكبير ٤ مرات)', account: 'اختياري', url: 'https://bigjpg.com/' },
-            { name: 'Pixelcut', desc: 'قص الخلفية وتنضيف الصور.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.pixelcut.ai/' },
+            { name: 'Adobe Express', desc: 'تصميم غلاف سريع بقوالب وذكاء اصطناعي.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.adobe.com/express/' },
             { name: 'TinyPNG', desc: 'يصغّر حجم الصور من غير ما تبوظ.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://tinypng.com/' },
+            { name: 'Google Fonts', desc: 'خطوط عربية وإنجليزية مجانية للتصميم.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://fonts.google.com/' },
+        ],
+    },
+    {
+        id: 'upscale',
+        name: 'رفع دقة الفيديو والصورة',
+        note: 'تكبير الجودة من غير ما تبوظ.',
+        tools: [
+            { name: 'Upscayl', desc: 'يكبّر الصور من غير ما تخسر الجودة (برنامج مجاني).', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://upscayl.org/' },
+            { name: 'BigJPG', desc: 'تكبير الصور أونلاين من غير برامج.', free: '٢٠ صورة كل شهر (تكبير ٤ مرات)', account: 'اختياري', url: 'https://bigjpg.com/' },
+            { name: 'neural.love', desc: 'تحسين وتكبير الصور والفيديو.', free: 'كريدت مجاني عند التسجيل', account: 'اختياري', url: 'https://neural.love/' },
+            { name: 'Video2X', desc: 'تكبير الفيديو مفتوح المصدر على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://github.com/k4yt3x/video2x' },
+        ],
+    },
+    {
+        id: 'logo',
+        name: 'تصميم الشعارات',
+        note: 'لوجو للبراند أو للفيديو.',
+        tools: [
+            { name: 'DesignEvo', desc: 'لوجو جاهز من قوالب كتير.', free: 'مجاني (بينزل بجودة عادية)', account: 'اختياري', url: 'https://www.designevo.com/' },
+            { name: 'Shopify Logo Maker', desc: 'لوجو بالذكاء الاصطناعي في دقايق.', free: 'مجاني', account: 'اختياري', url: 'https://www.shopify.com/tools/logo-maker' },
+            { name: 'Canva — اللوجو', desc: 'تصميم لوجو من قوالب جاهزة.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
         ],
     },
     {
