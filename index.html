@@ -213,38 +213,108 @@ input:focus,textarea:focus{outline:none;border-color:rgba(232,196,121,.45)}
 .foot{text-align:center;padding:34px 0 10px;color:var(--muted);font-size:12px}
 .foot .brand{margin:0 0 8px;font-size:13px}
 
+/* ============ الصفحات ============ */
+.page[hidden]{display:none}
+.page{padding-top:6px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,255,255,.12);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;font-family:inherit;margin:10px 0 14px;cursor:pointer}
+.back:active{border-color:rgba(232,196,121,.5);color:var(--gold2)}
+.pg-title{font-size:26px;font-weight:600;margin:4px 0 6px;color:var(--gold2)}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.home-card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.home-card.wide{grid-column:1/-1;margin-top:10px}
+.home-card b{display:block;font-size:14.5px;font-weight:600;color:var(--gold2)}
+.home-card span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.home-card:active{border-color:rgba(232,196,121,.5)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ideas{margin:8px 0 0;padding-inline-start:18px;color:#d9d4cb;font-size:14px}
+.ideas li{margin:4px 0}
+.tool-desc{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+a.field-card{text-decoration:none;color:inherit;cursor:pointer}
+.tool{display:block;padding:10px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13.5px}
+.tool-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tool-top small.free{color:var(--muted);font-size:11.5px;text-align:left;max-width:58%;white-space:normal;line-height:1.4}
+.tool .tool-desc{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.5}
+.wrap{overflow-x:hidden}
+
 </style>
 </head>
 <body>
 <header class="topbar">
-  <span class="brand">ONYX</span>
+  <a class="brand" href="#/">ONYX</a>
   <nav>
-    <a href="#studio">الاستوديو</a>
-    <a href="#tools">الأدوات</a>
-    <a href="#assistant">مساعد</a>
+    <a href="#/studio">الاستوديو</a>
+    <a href="#/tools">الأدوات</a>
+    <a href="#/guide">مساعد</a>
   </nav>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <p class="eyebrow">ONYX STUDIO</p>
-    <h1>فيديو ٩:١٦<br />من كلامك انت</h1>
-    <p class="lead">اكتب سطرك، اختار الستايل والمجال، ونزّل فيديو جاهز للنشر. مجاني بالكامل، من غير حساب ومن غير حدود يومية.</p>
-    <a class="cta" href="#studio">ابدأ دلوقتي</a>
-    <p class="hero-note">بيشتغل على تليفونك · مفيش سيرفر · مفيش فلوس</p>
-  </section>
 
-  <section id="field" class="sec">
-    <div class="sec-head">
-      <p class="eyebrow">البداية</p>
-      <h2>اختار مجالك</h2>
-      <p class="sub">هنوريك القوالب والستايلات والأدوات اللي تنفع لمجالك، والاختيار بيتحفظ.</p>
-    </div>
-    <div id="fields" class="field-grid"></div>
-    <div id="fieldPanel" class="field-panel" hidden></div>
-  </section>
+  <!-- ============ الرئيسية ============ -->
+  <div class="page" id="page-home">
+    <section class="hero">
+      <p class="eyebrow">ONYX STUDIO</p>
+      <h1>فيديو ٩:١٦<br />من كلامك انت</h1>
+      <p class="lead">اكتب سطرك، اختار الستايل والمجال، ونزّل فيديو جاهز للنشر. مجاني بالكامل، من غير حساب ومن غير حدود يومية.</p>
+      <a class="cta" href="#/studio">ابدأ دلوقتي</a>
+      <p class="hero-note">بيشتغل على تليفونك · مفيش سيرفر · مفيش فلوس</p>
+    </section>
 
-  <section id="studio" class="sec">
+    <section class="sec">
+      <div class="sec-head">
+        <p class="eyebrow">البداية</p>
+        <h2>اختار مجالك</h2>
+        <p class="sub">دوس على مجالك تفتح صفحته: الستايلات والأفكار والأدوات اللي تنفع له.</p>
+      </div>
+      <div id="fields" class="field-grid"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <p class="eyebrow">الاستوديو</p>
+        <h2>اعمل الفيديو</h2>
+        <p class="sub">القوالب والستايل والصوت والتصدير، كله في صفحة واحدة.</p>
+      </div>
+      <a class="home-card wide" href="#/studio">
+        <b>افتح الاستوديو</b>
+        <span>٨ قوالب · ٨ ستايلات · صوت مصري · تصدير ٩:١٦</span>
+      </a>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <p class="eyebrow">مكتبة</p>
+        <h2>أدوات مجانية</h2>
+        <p class="sub">٢٠ مجموعة، كل أداة مجانية فعلاً ولسه شغالة. دوس على المجموعة تفتح صفحتها.</p>
+      </div>
+      <div id="toolsIndex" class="card-grid"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <p class="eyebrow">حاجاتك</p>
+        <h2>المساعد وأعمالك</h2>
+      </div>
+      <div class="card-grid">
+        <a class="home-card" href="#/guide"><b>مساعد أونكس</b><span>اسأله أي حاجة عن الموقع</span></a>
+        <a class="home-card" href="#/gallery"><b>معرض أعمالي</b><span>فيديوهاتك المحفوظة</span></a>
+      </div>
+      <a class="home-card wide" href="#/send">
+        <b>ابعته لحازم</b>
+        <span>صفحة الإرسال: تطلب فيديو وأنا أبعتهولك في المحادثة</span>
+      </a>
+    </section>
+  </div>
+
+  <!-- ============ صفحة مجال ============ -->
+  <div class="page" id="page-field" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
+    <div id="fieldPage"></div>
+  </div>
+
+  <!-- ============ الاستوديو ============ -->
+  <div class="page" id="page-studio" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
     <div class="sec-head">
       <p class="eyebrow">الاستوديو</p>
       <h2>اعمل الفيديو</h2>
@@ -357,9 +427,11 @@ input:focus,textarea:focus{outline:none;border-color:rgba(232,196,121,.45)}
       </div>
       <p id="linkState" class="hint"></p>
     </div>
-  </section>
+  </div>
 
-  <section id="gallery-sec" class="sec">
+  <!-- ============ المعرض ============ -->
+  <div class="page" id="page-gallery" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
     <div class="sec-head">
       <p class="eyebrow">أعمالك</p>
       <h2>معرض أعمالي</h2>
@@ -367,9 +439,11 @@ input:focus,textarea:focus{outline:none;border-color:rgba(232,196,121,.45)}
     </div>
     <div id="gallery" class="gallery"></div>
     <button id="clearGallery" class="ghost small" type="button">امسح المعرض</button>
-  </section>
+  </div>
 
-  <section id="assistant" class="sec">
+  <!-- ============ المساعد ============ -->
+  <div class="page" id="page-guide" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
     <div class="sec-head">
       <p class="eyebrow">مساعد</p>
       <h2>مساعد أونكس</h2>
@@ -383,35 +457,38 @@ input:focus,textarea:focus{outline:none;border-color:rgba(232,196,121,.45)}
         <button id="chatSend" class="primary small" type="button">ابعت</button>
       </div>
       <p id="chatNote" class="hint"></p>
-      <details class="chat-setup">
-        <summary>تشغيل الشات الذكي (اختياري)</summary>
-        <p class="hint">الشات الذكي بيشتغل بمفتاح جوجل مجاني. المفتاح بيتحفظ على جهازك انت بس، ومش موجود في كود الصفحة ولا بيتبعت لحد.</p>
-        <p class="hint">الخطوات: افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">صفحة المفاتيح</a>، دوس «Create API key» لو مفيش مفتاح، وبعدين «Copy API key»، وارجع هنا الصقه في الخانة اللي تحت.</p>
-        <div class="chat-input">
-          <input id="apiKey" type="password" placeholder="مفتاح جوجل (AI Studio)" />
-          <button id="saveKey" class="ghost small" type="button">احفظ</button>
-        </div>
-        <p id="keyState" class="hint"></p>
-      </details>
     </div>
-  </section>
+  </div>
 
-  <section id="tools" class="sec">
+  <!-- ============ مكتبة الأدوات ============ -->
+  <div class="page" id="page-tools" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
     <div class="sec-head">
       <p class="eyebrow">مكتبة</p>
       <h2>أدوات مجانية</h2>
-      <p class="sub">كل أداة هنا مجانية فعلاً ولسه شغالة، متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحة كل أداة. دوس على اسم المجموعة تفتحها.</p>
+      <p class="sub">٢٠ مجموعة. كل أداة مجانية فعلاً ولسه شغالة، متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحة كل أداة.</p>
     </div>
-    <div id="toolsList"></div>
-  </section>
+    <div id="toolsIndexPage" class="card-grid"></div>
+  </div>
 
-  <section class="sec">
+  <!-- ============ صفحة مجموعة أدوات ============ -->
+  <div class="page" id="page-toolgroup" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
+    <div id="toolGroupPage"></div>
+  </div>
+
+  <!-- ============ صفحة الإرسال ============ -->
+  <div class="page" id="page-send" hidden>
+    <button class="back" type="button" data-back>→ رجوع</button>
+    <div class="sec-head">
+      <p class="eyebrow">إرسال</p>
+      <h2>ابعته لحازم</h2>
+    </div>
     <div class="panel">
-      <h3 class="label">ابعته لحازم</h3>
       <p class="hint">لو انت حازم: دوس الزرار، هياخدك للصفحة الخاصة اللي بتبعت منها الطلب، وأنا أبعتهولك الفيديو في المحادثة.</p>
       <a class="ghost block" href="https://files.instinct.com/ddj06e4il1oa" target="_blank" rel="noreferrer">افتح صفحة الإرسال</a>
     </div>
-  </section>
+  </div>
 
   <footer class="foot">
     <p class="brand">ONYX</p>
@@ -2101,7 +2178,7 @@ const $ = (id) => document.getElementById(id);
 const SPEC_KEY = 'onyx.spec.v4';
 const GALLERY_KEY = 'onyx.gallery.v4';
 const FIELD_KEY = 'onyx.field.v1';
-const KEY_KEY = 'onyx.geminiKey';
+const WORKER = 'https://onyx-chat.hazemalsayd53.workers.dev/';
 
 let state = loadSpec();
 let assets = { image: null };
@@ -2568,74 +2645,126 @@ function renderGallery() {
     }
 }
 
+/* ================== الصفحات ================== */
+
+const PAGE_IDS = ['home', 'field', 'studio', 'gallery', 'guide', 'tools', 'toolgroup', 'send'];
+const TITLES = {
+    home: 'استوديو أونكس — فيديو بستايل أسود وذهبي',
+    studio: 'الاستوديو — أونكس',
+    gallery: 'معرض أعمالي — أونكس',
+    guide: 'مساعد أونكس',
+    tools: 'أدوات مجانية — أونكس',
+    send: 'ابعته لحازم — أونكس',
+};
+
+function parseRoute() {
+    const raw = (location.hash || '').replace(/^#\/?/, '');
+    if (/^p=/.test(raw)) return { name: 'studio' };
+    const parts = raw.split('/').filter(Boolean).map((part) => {
+        try { return decodeURIComponent(part); } catch (error) { return part; }
+    });
+    if (!parts.length) return { name: 'home' };
+    if (parts[0] === 'field') return { name: 'field', param: parts[1] || '' };
+    if (parts[0] === 'tools') return parts[1] ? { name: 'toolgroup', param: parts[1] } : { name: 'tools' };
+    if (PAGE_IDS.includes(parts[0])) return { name: parts[0] };
+    return { name: 'home' };
+}
+
+function route() {
+    const found = parseRoute();
+    for (const name of PAGE_IDS) {
+        const el = document.getElementById('page-' + name);
+        if (el) el.hidden = name !== found.name;
+    }
+    document.title = TITLES[found.name] || 'استوديو أونكس';
+    if (found.name === 'field') renderFieldPage(found.param);
+    if (found.name === 'toolgroup') renderToolGroupPage(found.param);
+    window.scrollTo(0, 0);
+}
+
 /* ================== المجالات على الشاشة ================== */
 
 function renderFields() {
     const host = $('fields');
+    if (!host) return;
     const saved = localStorage.getItem(FIELD_KEY);
     host.innerHTML = '';
     const list = [...FIELDS, { id: 'custom', name: 'مجالي مش موجود', emoji: '✍️', custom: true }];
-    for (const field of list) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'field-card';
-        btn.setAttribute('aria-pressed', String(saved === field.id));
-        const idx = list.indexOf(field) + 1;
-        btn.innerHTML = `<i>${String(idx).padStart(2, '0')}</i><b>${field.name}</b><span>${field.custom ? 'اكتب مجالك بنفسك' : field.ideas.length + ' أفكار جاهزة'}</span>`;
-        btn.addEventListener('click', () => {
-            if (field.custom) {
-                const name = window.prompt('اكتب مجالك:', '');
-                if (!name) return;
-                localStorage.setItem(FIELD_KEY, `custom:${name}`);
-                renderFields();
-                showCustomField(name);
-                return;
-            }
-            localStorage.setItem(FIELD_KEY, field.id);
+    list.forEach((field, index) => {
+        const a = document.createElement('a');
+        a.className = 'field-card';
+        a.href = `#/field/${field.id}`;
+        a.setAttribute('aria-pressed', String(saved === field.id));
+        a.innerHTML = `<i>${String(index + 1).padStart(2, '0')}</i><b>${field.emoji} ${field.name}</b><span>${field.custom ? 'اكتب مجالك بنفسك' : field.ideas.length + ' أفكار جاهزة'}</span>`;
+        host.appendChild(a);
+    });
+}
+
+const FIELD_GROUP_IDS = {
+    'فيديو وصناعة محتوى': ['video', 'motion', 'aianim', 'anim', 'publish', 'upscale', 'convert'],
+    'صور وتصميم': ['image', 'photo', 'removebg', 'stock', 'thumb', 'logo'],
+    'صوت وموسيقى': ['audio', 'tts', 'clean'],
+    'تعليم وترجمة': ['text', 'ideas'],
+    'كتابة ومحتوى': ['script', 'seo', 'ideas'],
+    'تحليل وأرقام': ['seo', 'ideas'],
+};
+
+function renderFieldPage(id) {
+    const host = $('fieldPage');
+    if (!host) return;
+    if (!id || id === 'custom') {
+        const saved = localStorage.getItem(FIELD_KEY) || '';
+        host.innerHTML = `<p class="eyebrow">مجال مخصص</p>
+          <h2 class="pg-title">مجالك مش في القايمة؟</h2>
+          <p class="sub">اكتب اسم مجالك، والموقع بيشتغل معاه عادي زي أي مجال.</p>
+          <label class="field">اسم المجال<input id="customFieldName" type="text" maxlength="30" placeholder="مثال: تصوير منتجات" /></label>
+          <div class="mini"><button class="primary small" type="button" id="saveCustomField">احفظ وافتح الاستوديو</button></div>`;
+        if (saved.startsWith('custom:')) $('customFieldName').value = saved.slice(7);
+        $('saveCustomField').addEventListener('click', () => {
+            const name = $('customFieldName').value.trim();
+            if (!name) return;
+            localStorage.setItem(FIELD_KEY, `custom:${name}`);
             renderFields();
-            showField(field);
+            go('/studio');
         });
-        host.appendChild(btn);
+        return;
     }
-    if (saved && saved.startsWith('custom:')) showCustomField(saved.slice(7));
-    else if (saved) {
-        const field = FIELDS.find((f) => f.id === saved);
-        if (field) showField(field);
+    const field = FIELDS.find((f) => f.id === id);
+    if (!field) {
+        host.innerHTML = `<p class="eyebrow">مجال</p>
+          <h2 class="pg-title">المجال ده مش موجود</h2>
+          <p class="sub"><a href="#/">اختار مجال من الرئيسية</a></p>`;
+        return;
     }
-}
-
-function showCustomField(name) {
-    const panel = $('fieldPanel');
-    panel.hidden = false;
-    panel.innerHTML = `<h4>${name}</h4>
-      <p class="hint">مجالك مش في القايمة، بس كل حاجة في الموقع بتشتغل معاه. ابدأ بقالب واكتب كلامك.</p>
-      <div class="mini"><button class="ghost small" data-tpl="hook">قالب خطاف</button><button class="ghost small" data-tpl="story">قالب قصة</button><button class="ghost small" data-tpl="offer">قالب عرض</button></div>`;
-    panel.querySelectorAll('[data-tpl]').forEach((b) => b.addEventListener('click', () => applyTemplate(b.dataset.tpl)));
-}
-
-function showField(field) {
-    const panel = $('fieldPanel');
-    panel.hidden = false;
-    const styleNames = field.styles.map((id) => STYLES.find((s) => s.id === id)).filter(Boolean);
-    panel.innerHTML = `<h4>${field.name}</h4>
-      <p class="hint">الستايلات الأنسب لمجالك:</p>
-      <div class="mini">${styleNames.map((s) => `<button class="chip" data-style="${s.id}">${s.name}</button>`).join('')}</div>
-      <p class="hint" style="margin-top:14px">أفكار جاهزة:</p>
-      <ul>${field.ideas.map((idea) => `<li>${idea}</li>`).join('')}</ul>
+    localStorage.setItem(FIELD_KEY, field.id);
+    document.title = `${field.name} — أونكس`;
+    renderFields();
+    const styleNames = field.styles.map((sid) => STYLES.find((s) => s.id === sid)).filter(Boolean);
+    const ids = [...new Set(field.groups.flatMap((n) => FIELD_GROUP_IDS[n] || []))];
+    const groups = ids.map((gid) => TOOL_GROUPS.find((g) => g.id === gid)).filter(Boolean).slice(0, 6);
+    const tpl = TEMPLATES.find((t) => t.id === field.tpl);
+    host.innerHTML = `<p class="eyebrow">مجال</p>
+      <h2 class="pg-title">${field.emoji} ${field.name}</h2>
+      <p class="sub">ستايلات وأفكار وأدوات بتنفع للمجال ده.</p>
+      <h3 class="label">ستايلات مقترحة</h3>
+      <div class="mini">${styleNames.map((s) => `<button class="chip" type="button" data-style="${s.id}">${s.name}</button>`).join('')}</div>
+      <h3 class="label">أفكار جاهزة</h3>
+      <ul class="ideas">${field.ideas.map((idea) => `<li>${idea}</li>`).join('')}</ul>
       <div class="mini">
-        <button class="ghost small" data-tpl="${field.tpl}">ابدأ بقالب ${TEMPLATES.find((t) => t.id === field.tpl).name}</button>
-        <button class="ghost small" data-goto="tools">أدوات ${field.name}</button>
-      </div>`;
-    panel.querySelectorAll('[data-style]').forEach((b) => b.addEventListener('click', () => {
+        <button class="primary small" type="button" data-tpl="${field.tpl}">ابدأ بقالب ${tpl ? tpl.name : 'خطاف'}</button>
+        <a class="ghost small" href="#/studio">افتح الاستوديو</a>
+      </div>
+      <h3 class="label">أدوات تنفع للمجال</h3>
+      <div class="card-grid">${groups.map((g) => `<a class="home-card" href="#/tools/${g.id}"><b>${g.name}</b><span>${g.tools.length} أداة</span></a>`).join('')}</div>`;
+    host.querySelectorAll('[data-style]').forEach((b) => b.addEventListener('click', () => {
         state.style = b.dataset.style;
         if (field.music) state.music = field.music;
         saveSpec();
         syncControls();
         rebuild();
-        document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+        go('/studio');
     }));
-    panel.querySelectorAll('[data-tpl]').forEach((b) => b.addEventListener('click', () => applyTemplate(b.dataset.tpl)));
-    panel.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => document.getElementById('tools').scrollIntoView({ behavior: 'smooth' })));
+    host.querySelectorAll('[data-tpl]').forEach((b) => b.addEventListener('click', () => applyTemplate(b.dataset.tpl)));
 }
 
 function renderTemplates() {
@@ -2658,53 +2787,44 @@ function applyTemplate(id) {
     saveSpec();
     syncControls();
     rebuild();
-    document.getElementById('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    go('/studio');
     botSay(`جهزتلك قالب «${tpl.name}». غيّر الكلام اللي يناسبك، وبعدها دوس «اعمل الفيديو».`);
 }
 
 /* ================== الأدوات ================== */
 
 function renderTools() {
-    const host = $('toolsList');
-    if (!host) return;
-    host.innerHTML = '';
-    TOOL_GROUPS.forEach((group, index) => {
-        const details = document.createElement('details');
-        details.className = 'tool-group';
-        if (index === 0) details.open = true;
-        const summary = document.createElement('summary');
-        const left = document.createElement('span');
-        left.textContent = group.name;
-        const right = document.createElement('em');
-        right.textContent = `${group.tools.length} أداة`;
-        summary.appendChild(left);
-        summary.appendChild(right);
-        details.appendChild(summary);
-        const list = document.createElement('div');
-        list.className = 'tool-list';
-        if (group.note) {
-            const note = document.createElement('p');
-            note.className = 'hint';
-            note.textContent = group.note;
-            list.appendChild(note);
-        }
-        for (const tool of group.tools) {
-            const row = document.createElement('div');
-            row.className = 'tool';
+    const fill = (host) => {
+        if (!host) return;
+        host.innerHTML = '';
+        TOOL_GROUPS.forEach((group) => {
             const a = document.createElement('a');
-            a.href = tool.url;
-            a.target = '_blank';
-            a.rel = 'noreferrer';
-            a.textContent = tool.name;
-            const meta = document.createElement('small');
-            meta.textContent = tool.free ? `مجاني: ${tool.free}` : 'مجاني';
-            row.appendChild(a);
-            row.appendChild(meta);
-            list.appendChild(row);
-        }
-        details.appendChild(list);
-        host.appendChild(details);
-    });
+            a.className = 'home-card';
+            a.href = `#/tools/${group.id}`;
+            a.innerHTML = `<b>${group.name}</b><span>${group.tools.length} أداة</span>`;
+            host.appendChild(a);
+        });
+    };
+    fill($('toolsIndex'));
+    fill($('toolsIndexPage'));
+}
+
+function renderToolGroupPage(gid) {
+    const host = $('toolGroupPage');
+    if (!host) return;
+    const group = TOOL_GROUPS.find((g) => g.id === gid);
+    if (!group) {
+        host.innerHTML = `<p class="eyebrow">أدوات</p>
+          <h2 class="pg-title">المجموعة دي مش موجودة</h2>
+          <p class="sub"><a href="#/tools">كل المجموعات</a></p>`;
+        return;
+    }
+    document.title = `${group.name} — أونكس`;
+    host.innerHTML = `<p class="eyebrow">أدوات</p>
+      <h2 class="pg-title">${group.name}</h2>
+      ${group.note ? `<p class="sub">${group.note}</p>` : ''}
+      <div class="tool-list">${group.tools.map((t) => `<div class="tool"><div class="tool-top"><a href="${t.url}" target="_blank" rel="noreferrer">${t.name}</a><small class="free">${t.free ? 'مجاني: ' + t.free : 'مجاني'}</small></div><small class="tool-desc">${t.desc || ''}</small></div>`).join('')}</div>
+      <a class="ghost block" href="#/tools">كل المجموعات</a>`;
 }
 
 /* ================== المساعد ================== */
@@ -2768,9 +2888,16 @@ function meSay(text) {
     log.scrollTop = log.scrollHeight;
 }
 
+const GOTO = { studio: '/studio', tools: '/tools', field: '/', 'gallery-sec': '/gallery', assistant: '/guide' };
+
+function go(path) {
+    const target = '#' + (path.startsWith('/') ? path : '/' + path);
+    if (location.hash === target) route();
+    else location.hash = target;
+}
+
 function goto(id) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    go(GOTO[id] || '/studio');
 }
 
 function ruleAnswer(q) {
@@ -2789,67 +2916,27 @@ function ruleAnswer(q) {
     return null;
 }
 
-const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
-let chatHistory = [];
-
 async function aiAnswer(question) {
-    const key = localStorage.getItem(KEY_KEY);
-    if (!key) return null;
-    const contents = [...chatHistory.slice(-6), { role: 'user', parts: [{ text: question }] }];
-    const body = {
-        systemInstruction: { parts: [{ text: `انت مساعد موقع «استوديو أونكس». ردّ بالمصري البسيط، قليل الكلام، من غير مقدمات. معلومات الموقع:\n${SITE_KNOWLEDGE}\nلو السؤال عن مكان في الموقع، قول له يروح القسم بالاسم. متخترعش ميزات مش موجودة.` }] },
-        contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 400 },
-    };
-    let lastError = 'unknown';
-    for (const model of MODELS) {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        if (res.status === 429) throw new Error('limit');
-        if (res.status === 400 || res.status === 403) {
-            const data = await res.json().catch(() => ({}));
-            const reason = data && data.error && data.error.status;
-            const details = (data && data.error && data.error.details) || [];
-            if (reason === 'PERMISSION_DENIED' || reason === 'UNAUTHENTICATED') throw new Error('key');
-            if (details.some((d) => d && d.reason === 'API_KEY_INVALID')) throw new Error('key');
-            lastError = reason || 'bad';
-            continue;
-        }
-        if (res.status === 404) { lastError = 'model'; continue; }
-        if (!res.ok) { lastError = `http ${res.status}`; continue; }
-        const data = await res.json();
-        const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-        const text = parts ? parts.map((p) => p.text || '').join('').trim() : '';
-        if (!text) { lastError = 'empty'; continue; }
-        chatHistory = [...contents, { role: 'model', parts: [{ text }] }].slice(-8);
-        return text;
-    }
-    throw new Error(lastError);
+    const res = await fetch(WORKER, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ q: question }),
+    });
+    if (res.status === 429) throw new Error('limit');
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((data && data.error) || 'upstream');
+    const text = String((data && data.text) || '').trim();
+    if (!text) throw new Error('empty');
+    return text;
 }
 
 async function ask(text) {
     meSay(text);
     const rule = ruleAnswer(text);
-    const key = localStorage.getItem(KEY_KEY);
-    const showRule = () => {
-        if (rule) {
-            botSay(rule.answer, [
-                { label: 'وديني هناك', run: () => goto(rule.go) },
-                ...(rule.template ? [{ label: 'جرّب القالب', run: () => applyTemplate(rule.template) }] : []),
-            ]);
-            return true;
-        }
-        return false;
-    };
-    if (!key) {
-        if (showRule()) return;
-        botSay('مش لاقي إجابة جاهزة للسؤال ده. اقدر أوديك على الأقسام، أو شغّل الشات الذكي من تحت وتقدر تسأل أي حاجة.', [
-            { label: 'الاستوديو', run: () => goto('studio') },
-            { label: 'الأدوات', run: () => goto('tools') },
-            { label: 'اختار مجالك', run: () => goto('field') },
+    if (rule) {
+        botSay(rule.answer, [
+            { label: 'وديني هناك', run: () => goto(rule.go) },
+            ...(rule.template ? [{ label: 'جرّب القالب', run: () => applyTemplate(rule.template) }] : []),
         ]);
         return;
     }
@@ -2858,16 +2945,16 @@ async function ask(text) {
     try {
         const answer = await aiAnswer(text);
         if (log.lastChild) log.removeChild(log.lastChild);
-        if (answer) botSay(answer.replace(/\n/g, '<br />'), [{ label: 'الاستوديو', run: () => goto('studio') }]);
-        else if (!showRule()) botSay('مش قادر أجاوب دلوقتي. جرّب تسأل بطريقة تانية.');
+        botSay(answer.replace(/\n/g, '<br />'), [{ label: 'الاستوديو', run: () => goto('studio') }]);
     } catch (error) {
         if (log.lastChild) log.removeChild(log.lastChild);
         if (error.message === 'limit') {
-            botSay('وصلنا لحد الاستخدام المجاني بتاع النهاردة. الشات الذكي هيرجع يشتغل بكرة، وباقي الموقع شغال عادي.');
-        } else if (error.message === 'key') {
-            botSay('المفتاح مش مقبول. اتأكد إنك ناسخه كامل من صفحة مفاتيح جوجل، أو اعمله جديد.');
-        } else if (!showRule()) {
-            botSay('الشات الذكي مش شغال دلوقتي. باقي الموقع شغال عادي، والمساعد الجاهز شغال برضه.');
+            botSay('الشات الذكي وصل حده المجاني للنهاردة. هيرجع بكرة، وباقي الموقع شغال عادي.');
+        } else {
+            botSay('الشات الذكي مش شغال دلوقتي. باقي الموقع شغال عادي، والمساعد الجاهز شغال برضه.', [
+                { label: 'الاستوديو', run: () => goto('studio') },
+                { label: 'الأدوات', run: () => goto('tools') },
+            ]);
         }
     }
 }
@@ -2934,17 +3021,7 @@ function bindChat() {
     };
     $('chatSend').addEventListener('click', send);
     $('chatInput').addEventListener('keydown', (event) => { if (event.key === 'Enter') send(); });
-    const keyInput = $('apiKey');
-    const saved = localStorage.getItem(KEY_KEY);
-    if (saved) $('keyState').textContent = 'فيه مفتاح محفوظ على الجهاز ده، والشات الذكي شغال.';
-    $('saveKey').addEventListener('click', () => {
-        const value = keyInput.value.trim();
-        if (!value) { localStorage.removeItem(KEY_KEY); $('keyState').textContent = 'اتشال المفتاح.'; return; }
-        localStorage.setItem(KEY_KEY, value);
-        keyInput.value = '';
-        $('keyState').textContent = 'المفتاح اتحفظ على جهازك بس.';
-    });
-    $('chatNote').textContent = 'المساعد الجاهز شغال من غير إنترنت ومن غير مفتاح. الشات الذكي اختياري.';
+    $('chatNote').textContent = 'الشات الذكي شغال على طول من غير مفتاح ومن غير حساب. لو وقف، المساعد الجاهز بيرد على أسئلة الموقع.';
 }
 
 /* ================== ربط الأزرار ================== */
@@ -3006,6 +3083,11 @@ function bind() {
     $('coverBtn').addEventListener('click', makeCover);
     $('linkBtn').addEventListener('click', projectLink);
     $('clearGallery').addEventListener('click', () => { localStorage.removeItem(GALLERY_KEY); renderGallery(); });
+    document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => {
+        if (history.length > 1) history.back();
+        else go('/');
+    }));
+    window.addEventListener('hashchange', route);
     window.addEventListener('hashchange', () => {
         const shared = readHashSpec();
         if (shared) {
@@ -3028,6 +3110,7 @@ async function boot() {
     bindChat();
     rebuild();
     renderGallery();
+    route();
     requestAnimationFrame(loop);
 }
 
