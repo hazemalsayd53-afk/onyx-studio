@@ -1150,7 +1150,7 @@ function createSoundtrack(ctx, destination, project, options) {
     };
 }
 
-/* أدوات مجانية — كل أداة هنا مجانية فعلاً ولسه شغالة، متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحة الأداة نفسها.
+/* أدوات مجانية — كل أداة اتفتحت صفحتها واتأكدنا إنها شغالة ومجانية يوم ٣٠ ديسمبر ٢٠٢٦.
    مفيش كورسات ولا روابط تعليمية: أدوات بس. */
 
 const TOOL_GROUPS = [
@@ -1163,6 +1163,9 @@ const TOOL_GROUPS = [
             { name: 'Dreamina', desc: 'من كاب كات، فيديو وصور بجودة عالية.', free: '١٢٠ كريدت كل يوم (أمريكا، وبيختلف حسب البلد)', account: 'مطلوب', url: 'https://dreamina.capcut.com/' },
             { name: 'PixVerse', desc: 'فيديوهات قصيرة بمؤثرات جاهزة.', free: 'لحد ٦٠ كريدت كل يوم', account: 'مطلوب', url: 'https://app.pixverse.ai/' },
             { name: 'Kling AI', desc: 'فيديو واقعي وحركة كاميرا حلوة.', free: 'كريدت مجاني كل يوم (الرقم بيتغير)', account: 'مطلوب', url: 'https://klingai.com/' },
+            { name: 'Pika', desc: 'تحويل صورة لفيديو وتأثيرات سريعة.', free: 'خطة مجانية بكريدت محدود', account: 'مطلوب', url: 'https://pika.art/' },
+            { name: 'Vidu', desc: 'فيديو من نص أو صورة بحركة سلسة.', free: 'خطة مجانية بكريدت يومي', account: 'مطلوب', url: 'https://www.vidu.com/' },
+            { name: 'LTX Studio', desc: 'استوديو كامل: مشاهد وقصة وكاميرا.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://ltx.studio/' },
             { name: 'Runway', desc: 'أدوات فيديو احترافية ومؤثرات.', free: '١٢٥ كريدت مرة واحدة بس', account: 'مطلوب', url: 'https://runwayml.com/' },
         ],
     },
@@ -1175,6 +1178,9 @@ const TOOL_GROUPS = [
             { name: 'Leonardo AI', desc: 'صور بستايلات كتير وتحكم في التفاصيل.', free: '١٥٠ توكن سريع كل يوم', account: 'مطلوب', url: 'https://leonardo.ai/' },
             { name: 'Adobe Firefly', desc: 'صور وصوت من أدوبي.', free: 'توليد مجاني كل يوم', account: 'مطلوب', url: 'https://firefly.adobe.com/' },
             { name: 'Krea AI', desc: 'صور وفيديو في نفس المكان، تحكم حلو.', free: '١٠٠ وحدة كل يوم', account: 'مطلوب', url: 'https://www.krea.ai/' },
+            { name: 'Playground', desc: 'تصميم وصور جاهزة للاستخدام.', free: 'مجاني بحدود يومية', account: 'اختياري', url: 'https://playground.com/' },
+            { name: 'Craiyon', desc: 'أسرع مولد صور مجاني من غير حساب.', free: 'مجاني بلا حدود (بجودة أقل)', account: 'مش مطلوب', url: 'https://www.craiyon.com/' },
+            { name: 'Tensor.Art', desc: 'مولد صور بنماذج كتير ومجانية.', free: 'كريدت مجاني كل يوم', account: 'مطلوب', url: 'https://tensor.art/' },
         ],
     },
     {
@@ -1187,6 +1193,8 @@ const TOOL_GROUPS = [
             { name: 'Mixkit', desc: 'مشاهد فيديو وموسيقى وقوالب جاهزة.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://mixkit.co/' },
             { name: 'Coverr', desc: 'فيديوهات خلفية بجودة عالية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://coverr.co/' },
             { name: 'Unsplash', desc: 'صور فوتوغرافية بجودة عالية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://unsplash.com/' },
+            { name: 'Openverse', desc: 'بحث في صور وأصوات بترخيص مفتوح.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://openverse.org/' },
+            { name: 'Videvo', desc: 'مقاطع فيديو مجانية للخلفيات والمشاهد.', free: 'مجاني (بعض المقاطع بترخيص)', account: 'مش مطلوب', url: 'https://www.videvo.net/' },
         ],
     },
     {
@@ -1196,7 +1204,13 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'CapCut', desc: 'محرر فيديو سهل على التليفون والكمبيوتر.', free: 'مجاني (بعض المؤثرات مدفوعة)', account: 'مطلوب', url: 'https://www.capcut.com/' },
             { name: 'Canva', desc: 'قوالب وموشن جرافيك وثمبنيل جاهز.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
+            { name: 'Clipchamp', desc: 'محرر فيديو من مايكروسوفت في المتصفح.', free: 'مجاني بحدود', account: 'مطلوب', url: 'https://clipchamp.com/' },
+            { name: 'Jitter', desc: 'موشن جرافيك بسيط وأنيق من غير برامج.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://jitter.video/' },
+            { name: 'LottieFiles', desc: 'أنيميشن جاهز تستخدمه في الفيديو.', free: 'مجاني (بعض الملفات مدفوعة)', account: 'اختياري', url: 'https://lottiefiles.com/' },
             { name: 'DaVinci Resolve', desc: 'مونتاج وتصحيح ألوان احترافي على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.blackmagicdesign.com/products/davinciresolve' },
+            { name: 'Shotcut', desc: 'برنامج مونتاج مجاني ومفتوح المصدر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://shotcut.org/' },
+            { name: 'Kdenlive', desc: 'مونتاج قوي مفتوح المصدر على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://kdenlive.org/' },
+            { name: 'OpenShot', desc: 'مونتاج سهل للمبتدئين على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.openshot.org/' },
             { name: 'Ezgif', desc: 'قص وتحويل صيغ وتصغير للفيديو والصور.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://ezgif.com/' },
         ],
     },
@@ -1207,7 +1221,10 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'Photopea', desc: 'فوتوشوب في المتصفح، بيفتح ملفات PSD.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.photopea.com/' },
             { name: 'Pixlr', desc: 'محرر صور سريع في المتصفح.', free: 'خطة مجانية بحدود يومية', account: 'اختياري', url: 'https://pixlr.com/' },
+            { name: 'Fotor', desc: 'تعديل صور وتحسينها بضغطة.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://www.fotor.com/' },
             { name: 'Cleanup.pictures', desc: 'بيشيل أي حاجة من الصورة بضغطة.', free: 'مجاني', account: 'مش مطلوب', url: 'https://cleanup.pictures/' },
+            { name: 'GIMP', desc: 'برنامج تعديل صور احترافي مجاني (كمبيوتر).', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.gimp.org/' },
+            { name: 'Krita', desc: 'رسم وتعديل صور مجاني (كمبيوتر).', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://krita.org/' },
         ],
     },
     {
@@ -1218,6 +1235,8 @@ const TOOL_GROUPS = [
             { name: 'Adobe Express', desc: 'يشيل الخلفية بضغطة من أدوبي.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.adobe.com/express/feature/image/remove-background' },
             { name: 'Photoroom', desc: 'قص خلفية وخلفيات جاهزة للمنتجات.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.photoroom.com/' },
             { name: 'Pixelcut', desc: 'قص خلفية وتنضيف صور على التليفون.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.pixelcut.ai/' },
+            { name: 'Erase.bg', desc: 'يشيل الخلفية من صور بجودة عالية.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://www.erase.bg/' },
+            { name: 'Clipdrop', desc: 'أدوات صور بالذكاء الاصطناعي من Stability.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://clipdrop.co/' },
         ],
     },
     {
@@ -1227,6 +1246,9 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'Wick Editor', desc: 'أنيميشن وألعاب في المتصفح، سهل للمبتدئين.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.wickeditor.com/' },
             { name: 'OpenToonz', desc: 'برنامج أنيميشن احترافي مفتوح المصدر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://opentoonz.github.io/' },
+            { name: 'Pencil2D', desc: 'أنيميشن بسيط ومجاني للمبتدئين.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.pencil2d.org/' },
+            { name: 'Synfig', desc: 'أنيميشن متجهات مفتوح المصدر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://synfig.org/' },
+            { name: 'Animaker', desc: 'أنيميشن جاهز بالسحب والإفلات.', free: 'خطة مجانية محدودة', account: 'مطلوب', url: 'https://www.animaker.com/' },
             { name: 'Scratch', desc: 'تحريك بسيط بالسحب والإفلات.', free: 'مجاني بالكامل', account: 'اختياري', url: 'https://scratch.mit.edu/' },
         ],
     },
@@ -1239,9 +1261,11 @@ const TOOL_GROUPS = [
             { name: 'HeyGen', desc: 'أفاتار متكلم بليب سينك من نص.', free: 'خطة مجانية بكريدت محدود', account: 'مطلوب', url: 'https://www.heygen.com/' },
             { name: 'Hedra', desc: 'تحريك الوش والكلام بليب سينك واقعي.', free: 'كريدت ترحيبي للحساب الجديد', account: 'مطلوب', url: 'https://www.hedra.com/' },
             { name: 'Vidnoz', desc: 'فيديو بأفاتار متكلم وقوالب جاهزة.', free: '٣٠ كريدت كل يوم (فيديو لحد ٣ دقايق)', account: 'مطلوب', url: 'https://www.vidnoz.com/' },
+            { name: 'D-ID', desc: 'صورة بتتكلم بليب سينك من نص أو صوت.', free: 'تجربة مجانية بحدود', account: 'مطلوب', url: 'https://www.d-id.com/' },
             { name: 'Meshy', desc: 'مجسمات ٣دي من نص أو صورة.', free: 'خطة مجانية بكريدت شهري', account: 'مطلوب', url: 'https://www.meshy.ai/' },
             { name: 'Spline', desc: 'مشاهد وتصميم ٣دي في المتصفح.', free: 'مجاني', account: 'اختياري', url: 'https://spline.design/' },
             { name: 'Blender', desc: 'برنامج ٣دي وأنيميشن احترافي مجاني.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.blender.org/' },
+            { name: 'LivePortrait', desc: 'تحريك وش ثابت بحركة وش حقيقي (مفتوح المصدر).', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://github.com/KwaiVGI/LivePortrait' },
         ],
     },
     {
@@ -1251,7 +1275,11 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'Suno', desc: 'أغاني وموسيقى من وصف بالكلام.', free: '٥٠ كريدت كل يوم (حوالي ١٠ أغاني)', account: 'مطلوب', url: 'https://suno.com/' },
             { name: 'Stable Audio', desc: 'موسيقى ومؤثرات صوتية.', free: '٥٠ كريدت كل شهر', account: 'مطلوب', url: 'https://stableaudio.com/' },
+            { name: 'Mubert', desc: 'موسيقى خلفية بلا حقوق من غير تعقيد.', free: 'خطة مجانية (مع ذكر المصدر)', account: 'اختياري', url: 'https://mubert.com/' },
+            { name: 'Uppbeat', desc: 'موسيقى مجانية لليوتيوب مع ترخيص واضح.', free: 'مجاني بحدود شهري', account: 'مطلوب', url: 'https://uppbeat.io/' },
             { name: 'Pixabay Music', desc: 'موسيقى ومؤثرات مجانية بلا حقوق.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://pixabay.com/music/' },
+            { name: 'Freesound', desc: 'مكتبة مؤثرات صوتية ضخمة مجانية.', free: 'مجاني بلا حدود', account: 'مطلوب', url: 'https://freesound.org/' },
+            { name: 'Vocal Remover', desc: 'يفصل الصوت عن الموسيقى في أي أغنية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://vocalremover.org/' },
         ],
     },
     {
@@ -1262,6 +1290,8 @@ const TOOL_GROUPS = [
             { name: 'ElevenLabs', desc: 'أحسن كلام صوتي طبيعي بأصوات كتير.', free: '١٠٠٠٠ كريدت كل شهر (حوالي ١٠ دقايق)', account: 'مطلوب', url: 'https://elevenlabs.io/' },
             { name: 'TTSMaker', desc: 'كلام صوتي مجاني من غير حساب.', free: '٢٠٠٠٠ حرف كل أسبوع', account: 'مش مطلوب', url: 'https://ttsmaker.com/' },
             { name: 'Murf', desc: 'أصوات للتعليق الصوتي والفيديوهات.', free: 'خطة مجانية محدودة', account: 'مطلوب', url: 'https://murf.ai/' },
+            { name: 'Speechify', desc: 'يقرأ أي نص بصوت طبيعي.', free: 'خطة مجانية محدودة', account: 'اختياري', url: 'https://www.speechify.com/' },
+            { name: 'NaturalReader', desc: 'نص لمكتوب بصوت واضح وبسيط.', free: 'خطة مجانية محدودة', account: 'اختياري', url: 'https://www.naturalreaders.com/' },
         ],
     },
     {
@@ -1273,6 +1303,9 @@ const TOOL_GROUPS = [
             { name: 'Claude', desc: 'كتابة طويلة ومنظمة، كويس في السكربت.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://claude.ai/' },
             { name: 'Gemini', desc: 'من جوجل، بيفهم الصور والفيديو.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://gemini.google.com/' },
             { name: 'DeepSeek', desc: 'سريع ومجاني في الكتابة والتحليل.', free: 'مجاني', account: 'مطلوب', url: 'https://chat.deepseek.com/' },
+            { name: 'Perplexity', desc: 'بيدور في النت ويكتب لك بالمصادر.', free: 'مجاني بحدود يومية', account: 'اختياري', url: 'https://www.perplexity.ai/' },
+            { name: 'Microsoft Copilot', desc: 'مساعد مايكروسوفت للكتابة والأفكار.', free: 'مجاني', account: 'اختياري', url: 'https://copilot.microsoft.com/' },
+            { name: 'NotebookLM', desc: 'يرتب مصادرك ويكتب منها سكربت.', free: 'مجاني بحدود', account: 'مطلوب', url: 'https://notebooklm.google.com/' },
         ],
     },
     {
@@ -1280,10 +1313,11 @@ const TOOL_GROUPS = [
         name: 'العناوين والوصف والهاشتاج',
         note: 'عشان الفيديو يتشاف ويطلع في البحث.',
         tools: [
-            { name: 'Google Trends', desc: 'تعرف الناس بتدور على إيه دلوقتي.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://trends.google.com/' },
             { name: 'vidIQ', desc: 'أدوات لعنوان الفيديو ووصفه وتحسين ظهوره.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://vidiq.com/' },
+            { name: 'TubeBuddy', desc: 'تحسين عنوان ووصف وتاجات يوتيوب.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://www.tubebuddy.com/' },
             { name: 'Rapidtags', desc: 'مولد تاجات وهاشتاجات ليوتيوب.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://rapidtags.io/' },
             { name: 'All Hashtag', desc: 'هاشتاجات جاهزة لكل منصة.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://allhashtag.com/' },
+            { name: 'TikTok Creative Center', desc: 'أشهر الهاشتاجات والأصوات على تيك توك.', free: 'مجاني', account: 'مش مطلوب', url: 'https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en' },
         ],
     },
     {
@@ -1292,7 +1326,11 @@ const TOOL_GROUPS = [
         note: 'كابشن تلقائي وترجمة للفيديو.',
         tools: [
             { name: 'TurboScribe', desc: 'يحوّل الصوت والفيديو لمكتوب بدقة عالية.', free: '٣ ملفات كل يوم (٣٠ دقيقة للملف)', account: 'مطلوب', url: 'https://turboscribe.com/' },
+            { name: 'Otter', desc: 'تحويل الكلام لمكتوب وملاحظات.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://otter.ai/' },
+            { name: 'Notta', desc: 'تحويل الكلام لمكتوب بلغات كتير.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://www.notta.ai/' },
             { name: 'CapCut — الكابشن التلقائي', desc: 'كابشن بيطلع مع الكلام أوتوماتيك.', free: 'مجاني (بعض المميزات مدفوعة)', account: 'مطلوب', url: 'https://www.capcut.com/' },
+            { name: 'VEED', desc: 'كابشن وترجمة للفيديو في المتصفح.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://www.veed.io/' },
+            { name: 'Kapwing', desc: 'كابشن وقص وترجمة للفيديو أونلاين.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://www.kapwing.com/' },
             { name: 'Google Translate', desc: 'ترجمة فورية لأي لغة.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://translate.google.com/' },
             { name: 'DeepL', desc: 'ترجمة أدق في الجمل الطويلة.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.deepl.com/' },
         ],
@@ -1304,6 +1342,7 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'Canva — الثمبنيل', desc: 'قوالب أغلفة جاهزة لكل منصة.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
             { name: 'Adobe Express', desc: 'تصميم غلاف سريع بقوالب وذكاء اصطناعي.', free: 'مجاني بحدود', account: 'اختياري', url: 'https://www.adobe.com/express/' },
+            { name: 'Pixelied', desc: 'محرر تصميم سريع للصور والأغلفة.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://pixelied.com/' },
             { name: 'TinyPNG', desc: 'يصغّر حجم الصور من غير ما تبوظ.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://tinypng.com/' },
             { name: 'Google Fonts', desc: 'خطوط عربية وإنجليزية مجانية للتصميم.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://fonts.google.com/' },
         ],
@@ -1316,6 +1355,7 @@ const TOOL_GROUPS = [
             { name: 'Upscayl', desc: 'يكبّر الصور من غير ما تخسر الجودة (برنامج مجاني).', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://upscayl.org/' },
             { name: 'BigJPG', desc: 'تكبير الصور أونلاين من غير برامج.', free: '٢٠ صورة كل شهر (تكبير ٤ مرات)', account: 'اختياري', url: 'https://bigjpg.com/' },
             { name: 'neural.love', desc: 'تحسين وتكبير الصور والفيديو.', free: 'كريدت مجاني عند التسجيل', account: 'اختياري', url: 'https://neural.love/' },
+            { name: 'Real-ESRGAN', desc: 'تكبير وتحسين صور مفتوح المصدر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://github.com/xinntao/Real-ESRGAN' },
             { name: 'Video2X', desc: 'تكبير الفيديو مفتوح المصدر على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://github.com/k4yt3x/video2x' },
         ],
     },
@@ -1326,6 +1366,8 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'DesignEvo', desc: 'لوجو جاهز من قوالب كتير.', free: 'مجاني (بينزل بجودة عادية)', account: 'اختياري', url: 'https://www.designevo.com/' },
             { name: 'Shopify Logo Maker', desc: 'لوجو بالذكاء الاصطناعي في دقايق.', free: 'مجاني', account: 'اختياري', url: 'https://www.shopify.com/tools/logo-maker' },
+            { name: 'LogoMakr', desc: 'لوجو بسيط بسحب وإفلات.', free: 'مجاني (بجودة عادية)', account: 'اختياري', url: 'https://logomakr.com/' },
+            { name: 'BrandCrowd', desc: 'قوالب لوجو احترافية جاهزة.', free: 'مجاني للمعاينة والتصميم', account: 'اختياري', url: 'https://www.brandcrowd.com/' },
             { name: 'Canva — اللوجو', desc: 'تصميم لوجو من قوالب جاهزة.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
         ],
     },
@@ -1338,6 +1380,9 @@ const TOOL_GROUPS = [
             { name: 'TikTok Studio', desc: 'رفع وجدولة على تيك توك.', free: 'مجاني', account: 'مطلوب', url: 'https://www.tiktok.com/tiktokstudio' },
             { name: 'Meta Business Suite', desc: 'جدولة على فيسبوك وانستجرام مع بعض.', free: 'مجاني', account: 'مطلوب', url: 'https://business.facebook.com/' },
             { name: 'Buffer', desc: 'جدولة على أكتر من منصة من مكان واحد.', free: '٣ قنوات و١٠ بوستات لكل قناة', account: 'مطلوب', url: 'https://buffer.com/' },
+            { name: 'Publer', desc: 'جدولة بوستات وفيديوهات لكل المنصات.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://publer.com/' },
+            { name: 'Later', desc: 'جدولة على انستجرام وتيك توك.', free: 'خطة مجانية بحدود', account: 'مطلوب', url: 'https://later.com/' },
+            { name: 'Hootsuite', desc: 'إدارة وجدولة حسابات كتير.', free: 'خطة مجانية محدودة', account: 'مطلوب', url: 'https://www.hootsuite.com/' },
             { name: 'Google Drive', desc: 'تخزين وإرسال ملفات الفيديو.', free: '١٥ جيجا مساحة', account: 'مطلوب', url: 'https://drive.google.com/' },
         ],
     },
@@ -1348,7 +1393,10 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'CloudConvert', desc: 'يحوّل أي صيغة لأي صيغة تانية.', free: 'خطة مجانية بحدود يومية', account: 'اختياري', url: 'https://cloudconvert.com/' },
             { name: 'FreeConvert', desc: 'تحويل وضغط ملفات الفيديو والصور.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://www.freeconvert.com/' },
+            { name: 'Convertio', desc: 'تحويل سريع لأي ملف أونلاين.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://convertio.co/' },
+            { name: 'Online-Convert', desc: 'تحويل فيديو وصوت وصور من غير برامج.', free: 'مجاني بحدود', account: 'مش مطلوب', url: 'https://www.online-convert.com/' },
             { name: 'HandBrake', desc: 'يضغط الفيديو من غير ما يبوظ (برنامج مجاني).', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://handbrake.fr/' },
+            { name: 'VLC', desc: 'مشغل فيديو بيحوّل ويقص كمان.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.videolan.org/' },
         ],
     },
     {
@@ -1358,6 +1406,8 @@ const TOOL_GROUPS = [
         tools: [
             { name: 'Adobe Podcast Enhance', desc: 'ينضّف الصوت ويخليه كأنه اتسجل في استوديو.', free: 'خطة مجانية', account: 'اختياري', url: 'https://podcast.adobe.com/enhance' },
             { name: 'Audacity', desc: 'برنامج مجاني لتسجيل وتنضيف الصوت.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.audacityteam.org/' },
+            { name: 'Krisp', desc: 'يشيل ضوضاء الخلفية من التسجيل.', free: 'خطة مجانية بدقايق محدودة يومياً', account: 'مطلوب', url: 'https://krisp.ai/' },
+            { name: 'Moises', desc: 'يفصل الصوت عن الموسيقى وينضّف التسجيل.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://www.moises.ai/' },
             { name: 'CapCut — تنضيف الصوت', desc: 'تقليل الضوضاء وتحسين الصوت جوه المحرر.', free: 'مجاني (بعض المميزات مدفوعة)', account: 'مطلوب', url: 'https://www.capcut.com/' },
         ],
     },
@@ -1366,8 +1416,10 @@ const TOOL_GROUPS = [
         name: 'توليد أفكار المحتوى',
         note: 'أفكار للناس بتدور على إيه فعلاً.',
         tools: [
+            { name: 'Google Trends', desc: 'تعرف الناس بتدور على إيه دلوقتي.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://trends.google.com/' },
             { name: 'AnswerThePublic', desc: 'الأسئلة اللي الناس بتسألها عن أي موضوع.', free: '٣ بحثات كل يوم', account: 'اختياري', url: 'https://answerthepublic.com/' },
             { name: 'AlsoAsked', desc: 'الأسئلة المرتبطة اللي الناس بتدور عليها.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://alsoasked.com/' },
+            { name: 'Exploding Topics', desc: 'مواضيع وترندات جديدة قبل ما تنتشر.', free: 'خطة مجانية بحدود', account: 'اختياري', url: 'https://explodingtopics.com/' },
         ],
     },
 ];
