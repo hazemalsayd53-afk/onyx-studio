@@ -126,6 +126,43 @@ a.ghost.block { display: block; text-align: center; margin-top: 8px; }
 .gallery img { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; }
 .foot { text-align: center; font-size: 12px; color: #8d7c5c; margin-top: 24px; line-height: 1.7; }
 
+/* أدوات مجانية */
+.tools { padding-bottom: 10px; }
+.tool-group { border-top: 1px solid rgba(216,183,106,0.12); }
+.tool-group:first-child { border-top: 0; }
+.tool-group summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0dcb0;
+}
+.tool-group summary::-webkit-details-marker { display: none; }
+.tool-group summary .count { font-size: 12px; font-weight: 400; color: #a99672; }
+.tool-group summary .chev { color: #d8b76a; font-size: 12px; transition: transform 0.15s ease; }
+.tool-group[open] summary .chev { transform: rotate(180deg); }
+.tool-group .group-note { margin: -4px 0 6px; font-size: 12px; color: #a99672; }
+.tool {
+    display: block;
+    padding: 12px 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(216,183,106,0.14);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    text-decoration: none;
+    color: inherit;
+}
+.tool-name { display: block; font-size: 15px; font-weight: 700; color: #f6e7c4; direction: ltr; text-align: right; }
+.tool-desc { display: block; font-size: 13px; line-height: 1.6; color: #bda97f; margin-top: 3px; }
+.tool-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.tag { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(216,183,106,0.25); color: #d8b76a; }
+.tag.acc { color: #a99672; border-color: rgba(216,183,106,0.15); }
+
 </style>
 </head>
 <body>
@@ -135,6 +172,12 @@ a.ghost.block { display: block; text-align: center; margin-top: 8px; }
     <h1>استوديو أونكس</h1>
     <p class="sub">اكتب سطرك، اختار الستايل، ونزّل فيديو جاهز للنشر. مجاني بالكامل ومن غير أي حساب.</p>
   </header>
+
+  <section class="panel tools" id="tools">
+    <h2>أدوات مجانية</h2>
+    <p class="hint">كل أداة هنا مجانية فعلاً ولسه شغالة، متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحة كل أداة. دوس على اسم المجموعة تفتحها.</p>
+    <div id="toolsList"></div>
+  </section>
 
   <section class="stage-card">
     <div class="stage-box">
@@ -1107,6 +1150,97 @@ function createSoundtrack(ctx, destination, project, options) {
     };
 }
 
+/* أدوات مجانية — متأكد منها يوم ٣٠ ديسمبر ٢٠٢٦ من صفحات كل أداة نفسها. */
+
+const TOOL_GROUPS = [
+    {
+        id: 'video',
+        name: 'توليد فيديو بالذكاء الاصطناعي',
+        note: 'بتكتب وصف أو تحط صورة، وهي بتطلع مقطع فيديو.',
+        tools: [
+            { name: 'Google Flow', desc: 'أقوى توليد فيديو من جوجل، من نص أو صورة.', free: '٥٠ كريدت كل يوم', account: 'مطلوب', url: 'https://labs.google/flow/about' },
+            { name: 'Dreamina', desc: 'من كاب كات، فيديو وصور بجودة عالية.', free: '١٢٠ كريدت كل يوم (أمريكا، وبيختلف حسب البلد)', account: 'مطلوب', url: 'https://dreamina.capcut.com/' },
+            { name: 'PixVerse', desc: 'فيديوهات قصيرة بمؤثرات جاهزة.', free: 'لحد ٦٠ كريدت كل يوم', account: 'مطلوب', url: 'https://app.pixverse.ai/' },
+            { name: 'Kling AI', desc: 'فيديو واقعي وحركة كاميرا حلوة.', free: 'كريدت مجاني كل يوم (الرقم بيتغير)', account: 'مطلوب', url: 'https://klingai.com/' },
+            { name: 'Runway', desc: 'أدوات فيديو احترافية ومؤثرات.', free: '١٢٥ كريدت مرة واحدة بس', account: 'مطلوب', url: 'https://runwayml.com/' },
+        ],
+    },
+    {
+        id: 'image',
+        name: 'توليد صور',
+        note: 'صور للخلفيات والثمبنيل والمشاهد.',
+        tools: [
+            { name: 'Bing Image Creator', desc: 'صور من مايكروسوفت بجودة عالية.', free: '١٥ صورة سريعة كل يوم + الباقي أبطأ', account: 'مطلوب', url: 'https://www.bing.com/create' },
+            { name: 'Leonardo AI', desc: 'صور بستايلات كتير وتحكم في التفاصيل.', free: '١٥٠ توكن سريع كل يوم', account: 'مطلوب', url: 'https://leonardo.ai/' },
+            { name: 'Adobe Firefly', desc: 'صور من أدوبي ومؤثرات صوت.', free: 'توليد مجاني كل يوم', account: 'مطلوب', url: 'https://firefly.adobe.com/' },
+            { name: 'Krea AI', desc: 'صور وفيديو في نفس المكان، تحكم غريب وحلو.', free: '١٠٠ وحدة كل يوم', account: 'مطلوب', url: 'https://www.krea.ai/' },
+        ],
+    },
+    {
+        id: 'motion',
+        name: 'موشن جرافيك ومونتاج',
+        note: 'تركيب المشاهد والكلام والموسيقى.',
+        tools: [
+            { name: 'CapCut', desc: 'محرر فيديو سهل على التليفون والكمبيوتر.', free: 'مجاني (بعض المؤثرات مدفوعة)', account: 'مطلوب', url: 'https://www.capcut.com/' },
+            { name: 'Canva', desc: 'قوالب وموشن جرافيك وثمبنيل جاهز.', free: 'مجاني (بعض العناصر مدفوعة)', account: 'مطلوب', url: 'https://www.canva.com/' },
+            { name: 'DaVinci Resolve', desc: 'مونتاج وتصحيح ألوان احترافي على الكمبيوتر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.blackmagicdesign.com/products/davinciresolve' },
+        ],
+    },
+    {
+        id: 'photo',
+        name: 'تعديل صور (زي فوتوشوب)',
+        note: 'قص وتنضيف وتعديل على الصور.',
+        tools: [
+            { name: 'Photopea', desc: 'فوتوشوب في المتصفح، بيفتح ملفات PSD.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.photopea.com/' },
+            { name: 'Pixlr', desc: 'محرر صور سريع في المتصفح.', free: 'خطة مجانية بحدود يومية', account: 'اختياري', url: 'https://pixlr.com/' },
+            { name: 'Cleanup.pictures', desc: 'بيشيل أي حاجة من الصورة بضغطة.', free: 'مجاني', account: 'مش مطلوب', url: 'https://cleanup.pictures/' },
+        ],
+    },
+    {
+        id: 'anim',
+        name: 'أنيميشن وكرتون',
+        note: 'تحريك شخصيات ورسومات.',
+        tools: [
+            { name: 'Wick Editor', desc: 'أنيميشن وألعاب في المتصفح، سهل للمبتدئين.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://www.wickeditor.com/' },
+            { name: 'OpenToonz', desc: 'برنامج أنيميشن احترافي مفتوح المصدر.', free: 'مجاني بالكامل', account: 'مش مطلوب', url: 'https://opentoonz.github.io/' },
+            { name: 'Scratch', desc: 'تحريك بسيط بالسحب والإفلات.', free: 'مجاني بالكامل', account: 'اختياري', url: 'https://scratch.mit.edu/' },
+        ],
+    },
+    {
+        id: 'audio',
+        name: 'صوت وموسيقى',
+        note: 'موسيقى ومؤثرات وكلام صوتي.',
+        tools: [
+            { name: 'Suno', desc: 'أغاني وموسيقى من وصف بالكلام.', free: '٥٠ كريدت كل يوم (حوالي ١٠ أغاني)', account: 'مطلوب', url: 'https://suno.com/' },
+            { name: 'ElevenLabs', desc: 'كلام صوتي طبيعي بأصوات كتير.', free: '١٠٠٠٠ كريدت كل شهر (حوالي ١٠ دقايق)', account: 'مطلوب', url: 'https://elevenlabs.io/' },
+            { name: 'Stable Audio', desc: 'موسيقى ومؤثرات صوتية.', free: '٥٠ كريدت كل شهر', account: 'مطلوب', url: 'https://stableaudio.com/' },
+            { name: 'TTSMaker', desc: 'كلام صوتي مجاني من غير حساب.', free: '٢٠٠٠٠ حرف كل أسبوع', account: 'مش مطلوب', url: 'https://ttsmaker.com/' },
+            { name: 'Pixabay Music', desc: 'موسيقى ومؤثرات مجانية بلا حقوق.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://pixabay.com/music/' },
+        ],
+    },
+    {
+        id: 'script',
+        name: 'كتابة السكربت',
+        note: 'الأفكار والسيناريو والوصف.',
+        tools: [
+            { name: 'ChatGPT', desc: 'كتابة أفكار وسكربتات ووصف للفيديوهات.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://chatgpt.com/' },
+            { name: 'Claude', desc: 'كتابة طويلة ومنظمة، كويس في السكربت.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://claude.ai/' },
+            { name: 'Gemini', desc: 'من جوجل، بيفهم الصور والفيديو.', free: 'مجاني بحدود يومية', account: 'مطلوب', url: 'https://gemini.google.com/' },
+            { name: 'DeepSeek', desc: 'سريع ومجاني في الكتابة والتحليل.', free: 'مجاني', account: 'مطلوب', url: 'https://chat.deepseek.com/' },
+        ],
+    },
+    {
+        id: 'extras',
+        name: 'حاجات بتخلي الشغل أحسن',
+        note: 'مكتبة صور وفيديو وخطوط وأدوات صغيرة.',
+        tools: [
+            { name: 'Pexels', desc: 'فيديو وصور مجانية بلا حقوق.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://www.pexels.com/' },
+            { name: 'Google Fonts', desc: 'خطوط عربية وإنجليزية مجانية.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://fonts.google.com/' },
+            { name: 'Ezgif', desc: 'تحويل صيغ وقص وتصغير للفيديو والصور.', free: 'مجاني بلا حدود', account: 'مش مطلوب', url: 'https://ezgif.com/' },
+        ],
+    },
+];
+
 
 const $ = (id) => document.getElementById(id);
 const SPEC_KEY = 'onyx.spec.v3';
@@ -1457,6 +1591,53 @@ function renderGallery() {
     }
 }
 
+
+function renderTools() {
+    const host = $('toolsList');
+    if (!host) return;
+    host.innerHTML = '';
+    TOOL_GROUPS.forEach((group, index) => {
+        const details = document.createElement('details');
+        details.className = 'tool-group';
+        if (index === 0) details.open = true;
+        const summary = document.createElement('summary');
+        summary.innerHTML = `<span>${group.name} <span class="count">(${group.tools.length})</span></span><span class="chev">▾</span>`;
+        details.appendChild(summary);
+        const note = document.createElement('p');
+        note.className = 'group-note';
+        note.textContent = group.note;
+        details.appendChild(note);
+        for (const tool of group.tools) {
+            const a = document.createElement('a');
+            a.className = 'tool';
+            a.href = tool.url;
+            a.target = '_blank';
+            a.rel = 'noreferrer';
+            const name = document.createElement('span');
+            name.className = 'tool-name';
+            name.textContent = tool.name;
+            const desc = document.createElement('span');
+            desc.className = 'tool-desc';
+            desc.textContent = tool.desc;
+            const meta = document.createElement('span');
+            meta.className = 'tool-meta';
+            const free = document.createElement('span');
+            free.className = 'tag';
+            free.textContent = `مجاني: ${tool.free}`;
+            const acc = document.createElement('span');
+            acc.className = 'tag acc';
+            acc.textContent = `حساب: ${tool.account}`;
+            meta.appendChild(free);
+            meta.appendChild(acc);
+            a.appendChild(name);
+            a.appendChild(desc);
+            a.appendChild(meta);
+            details.appendChild(a);
+        }
+        host.appendChild(details);
+    });
+}
+
 function syncControls() {
     $('text').value = state.text;
     $('logo').checked = state.logo;
@@ -1522,6 +1703,7 @@ async function boot() {
     document.documentElement.dataset.font = fontState.ok ? 'ok' : 'fallback';
     bind();
     syncControls();
+    renderTools();
     rebuild();
     renderGallery();
     requestAnimationFrame(loop);
