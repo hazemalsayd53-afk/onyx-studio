@@ -385,7 +385,8 @@ input:focus,textarea:focus{outline:none;border-color:rgba(232,196,121,.45)}
       <p id="chatNote" class="hint"></p>
       <details class="chat-setup">
         <summary>تشغيل الشات الذكي (اختياري)</summary>
-        <p class="hint">الشات الذكي بيشتغل بمفتاح جوجل مجاني من AI Studio. المفتاح بيتحفظ على جهازك انت بس ومش بيتحط في الصفحة.</p>
+        <p class="hint">الشات الذكي بيشتغل بمفتاح جوجل مجاني. المفتاح بيتحفظ على جهازك انت بس، ومش موجود في كود الصفحة ولا بيتبعت لحد.</p>
+        <p class="hint">الخطوات: افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">صفحة المفاتيح</a>، دوس «Create API key» لو مفيش مفتاح، وبعدين «Copy API key»، وارجع هنا الصقه في الخانة اللي تحت.</p>
         <div class="chat-input">
           <input id="apiKey" type="password" placeholder="مفتاح جوجل (AI Studio)" />
           <button id="saveKey" class="ghost small" type="button">احفظ</button>
@@ -2315,16 +2316,17 @@ async function toggleMic() {
 function voiceRequest() {
     const text = state.text.replace(/\n+/g, ' / ');
     const msg = `عايز صوت مصري يقول الكلام ده في فيديو أونكس:\n${text}\n\nالمدة المطلوبة: ${state.duration} ثانية.`;
-    try { navigator.clipboard.writeText(msg); } catch (error) { /* ignore */ }
-    $('audioState').textContent = 'الكلام اتنسخ. افتح صفحة الإرسال وابعته، وهيوصلك الصوت في المحادثة.';
+    $('audioState').textContent = 'فتحتلك صفحة الإرسال. لو الكلام مش متنسخ، دوس «انسخ الكلام» وابعته.';
+    try { navigator.clipboard.writeText(msg).catch(() => {}); } catch (error) { /* ignore */ }
     window.open('https://files.instinct.com/ddj06e4il1oa', '_blank');
 }
 
 function copyText() {
+    const done = () => { $('audioState').textContent = 'الكلام اتنسخ.'; };
+    const fail = () => { $('audioState').textContent = 'مش قادر أنسخ لوحده، اختار الكلام من خانة الكلام بإيدك.'; };
     try {
-        navigator.clipboard.writeText(state.text);
-        $('audioState').textContent = 'الكلام اتنسخ.';
-    } catch (error) { $('audioState').textContent = 'مش قادر أنسخ، اختار الكلام بإيدك.'; }
+        navigator.clipboard.writeText(state.text).then(done).catch(fail);
+    } catch (error) { fail(); }
 }
 
 /* ================== التسجيل ================== */
@@ -2476,7 +2478,7 @@ function projectLink() {
     const json = JSON.stringify(state);
     const code = btoa(unescape(encodeURIComponent(json)));
     const url = `${location.origin}${location.pathname}#p=${encodeURIComponent(code)}`;
-    try { navigator.clipboard.writeText(url); } catch (error) { /* ignore */ }
+    try { navigator.clipboard.writeText(url).catch(() => {}); } catch (error) { /* ignore */ }
     $('linkState').innerHTML = '';
     const a = document.createElement('a');
     a.href = url;
@@ -2750,46 +2752,76 @@ function goto(id) {
 function ruleAnswer(q) {
     const text = q.trim();
     if (!text) return null;
+    const has = (k) => {
+        if (text.includes(k) && k.length > 4) return true;
+        const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(^|[\\s،,.؟!?\"«»()])${esc}([\\s،,.؟!?\"«»()]|$)`).test(text);
+    };
     for (const rule of GUIDE_RULES) {
-        if (rule.keys.some((k) => text.includes(k))) {
+        if (rule.keys.some(has)) {
             return { answer: rule.answer, go: rule.go, template: rule.template };
         }
     }
     return null;
 }
 
+const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+let chatHistory = [];
+
 async function aiAnswer(question) {
     const key = localStorage.getItem(KEY_KEY);
     if (!key) return null;
+    const contents = [...chatHistory.slice(-6), { role: 'user', parts: [{ text: question }] }];
     const body = {
-        system_instruction: { parts: [{ text: `انت مساعد موقع «استوديو أونكس». ردّ بالمصري البسيط، قليل الكلام، من غير مقدمات. معلومات الموقع:\n${SITE_KNOWLEDGE}\nلو السؤال عن مكان في الموقع، قول له يروح القسم بالاسم. متخترعش ميزات مش موجودة.` }] },
-        contents: [{ role: 'user', parts: [{ text: question }] }],
+        systemInstruction: { parts: [{ text: `انت مساعد موقع «استوديو أونكس». ردّ بالمصري البسيط، قليل الكلام، من غير مقدمات. معلومات الموقع:\n${SITE_KNOWLEDGE}\nلو السؤال عن مكان في الموقع، قول له يروح القسم بالاسم. متخترعش ميزات مش موجودة.` }] },
+        contents,
         generationConfig: { temperature: 0.4, maxOutputTokens: 400 },
     };
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-    });
-    if (res.status === 429) throw new Error('limit');
-    if (!res.ok) throw new Error(`http ${res.status}`);
-    const data = await res.json();
-    const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
-    return parts ? parts.map((p) => p.text || '').join('').trim() : null;
+    let lastError = 'unknown';
+    for (const model of MODELS) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        });
+        if (res.status === 429) throw new Error('limit');
+        if (res.status === 400 || res.status === 403) {
+            const data = await res.json().catch(() => ({}));
+            const reason = data && data.error && data.error.status;
+            const details = (data && data.error && data.error.details) || [];
+            if (reason === 'PERMISSION_DENIED' || reason === 'UNAUTHENTICATED') throw new Error('key');
+            if (details.some((d) => d && d.reason === 'API_KEY_INVALID')) throw new Error('key');
+            lastError = reason || 'bad';
+            continue;
+        }
+        if (res.status === 404) { lastError = 'model'; continue; }
+        if (!res.ok) { lastError = `http ${res.status}`; continue; }
+        const data = await res.json();
+        const parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+        const text = parts ? parts.map((p) => p.text || '').join('').trim() : '';
+        if (!text) { lastError = 'empty'; continue; }
+        chatHistory = [...contents, { role: 'model', parts: [{ text }] }].slice(-8);
+        return text;
+    }
+    throw new Error(lastError);
 }
 
 async function ask(text) {
     meSay(text);
     const rule = ruleAnswer(text);
-    if (rule) {
-        botSay(rule.answer, [
-            { label: 'وديني هناك', run: () => goto(rule.go) },
-            ...(rule.template ? [{ label: 'جرّب القالب', run: () => applyTemplate(rule.template) }] : []),
-        ]);
-        return;
-    }
     const key = localStorage.getItem(KEY_KEY);
+    const showRule = () => {
+        if (rule) {
+            botSay(rule.answer, [
+                { label: 'وديني هناك', run: () => goto(rule.go) },
+                ...(rule.template ? [{ label: 'جرّب القالب', run: () => applyTemplate(rule.template) }] : []),
+            ]);
+            return true;
+        }
+        return false;
+    };
     if (!key) {
+        if (showRule()) return;
         botSay('مش لاقي إجابة جاهزة للسؤال ده. اقدر أوديك على الأقسام، أو شغّل الشات الذكي من تحت وتقدر تسأل أي حاجة.', [
             { label: 'الاستوديو', run: () => goto('studio') },
             { label: 'الأدوات', run: () => goto('tools') },
@@ -2798,17 +2830,21 @@ async function ask(text) {
         return;
     }
     botSay('ثانية…');
+    const log = $('chatLog');
     try {
         const answer = await aiAnswer(text);
-        const log = $('chatLog');
         if (log.lastChild) log.removeChild(log.lastChild);
         if (answer) botSay(answer.replace(/\n/g, '<br />'), [{ label: 'الاستوديو', run: () => goto('studio') }]);
-        else botSay('مش قادر أجاوب دلوقتي. جرّب تسأل بطريقة تانية.');
+        else if (!showRule()) botSay('مش قادر أجاوب دلوقتي. جرّب تسأل بطريقة تانية.');
     } catch (error) {
-        const log = $('chatLog');
         if (log.lastChild) log.removeChild(log.lastChild);
-        if (error.message === 'limit') botSay('وصلنا لحد الاستخدام المجاني بتاع النهاردة. الشات الذكي هيرجع يشتغل بكرة، وباقي الموقع شغال عادي.');
-        else botSay('الشات الذكي مش شغال دلوقتي. باقي الموقع شغال عادي، والمساعد الجاهز شغال برضه.');
+        if (error.message === 'limit') {
+            botSay('وصلنا لحد الاستخدام المجاني بتاع النهاردة. الشات الذكي هيرجع يشتغل بكرة، وباقي الموقع شغال عادي.');
+        } else if (error.message === 'key') {
+            botSay('المفتاح مش مقبول. اتأكد إنك ناسخه كامل من صفحة مفاتيح جوجل، أو اعمله جديد.');
+        } else if (!showRule()) {
+            botSay('الشات الذكي مش شغال دلوقتي. باقي الموقع شغال عادي، والمساعد الجاهز شغال برضه.');
+        }
     }
 }
 
@@ -2876,7 +2912,7 @@ function bindChat() {
     $('chatInput').addEventListener('keydown', (event) => { if (event.key === 'Enter') send(); });
     const keyInput = $('apiKey');
     const saved = localStorage.getItem(KEY_KEY);
-    if (saved) $('keyState').textContent = 'فيه مفتاح محفوظ على الجهاز ده.';
+    if (saved) $('keyState').textContent = 'فيه مفتاح محفوظ على الجهاز ده، والشات الذكي شغال.';
     $('saveKey').addEventListener('click', () => {
         const value = keyInput.value.trim();
         if (!value) { localStorage.removeItem(KEY_KEY); $('keyState').textContent = 'اتشال المفتاح.'; return; }
